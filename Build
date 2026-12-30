@@ -1,0 +1,28 @@
+@echo off
+cd /d "%~dp0"
+
+set "CSC=%WINDIR%\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
+if not exist "%CSC%" set "CSC=%WINDIR%\Microsoft.NET\Framework\v4.0.30319\csc.exe"
+if not exist "%CSC%" (
+    echo Could not find the C# compiler that comes with Windows.
+    echo Turn on .NET Framework 4 in "Turn Windows features on or off", then try again.
+    pause
+    exit /b 1
+)
+if not exist "AutoClicker.cs" (
+    echo AutoClicker.cs is not here. Put this file in the same folder as AutoClicker.cs.
+    pause
+    exit /b 1
+)
+
+"%CSC%" /nologo /codepage:65001 /optimize+ /target:winexe /out:AutoClicker.exe /r:System.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll AutoClicker.cs
+if errorlevel 1 (
+    echo.
+    echo Build failed. If Auto Clicker is open, close it and try again.
+    pause
+    exit /b 1
+)
+
+echo Done! Opening Auto Clicker...
+start "" "%~dp0AutoClicker.exe"
+exit /b 0
